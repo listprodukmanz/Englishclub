@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>NEC Word Game - By Manz</title>
+<style>
+  body { font-family: 'Segoe UI'; background: linear-gradient(135deg, #2563eb, #3b82f6); color: white; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+  .game { background: white; color: #1e293b; padding: 30px; border-radius: 20px; text-align: center; width: 350px; box-shadow: 0 10px 30px rgba(0,0,0,0.2); }
+  h1 { color: #2563eb; }
+  #word { font-size: 2rem; font-weight: bold; margin: 20px 0; letter-spacing: 5px; }
+  input { padding: 10px; width: 80%; border: 2px solid #2563eb; border-radius: 8px; font-size: 1rem; text-align: center; }
+  button { background: #2563eb; color: white; border: none; padding: 12px 25px; border-radius: 8px; margin-top: 15px; cursor: pointer; font-weight: bold; }
+  button:hover { background: #1d4ed8; }
+  #score { margin-top: 15px; font-size: 1.2rem; }
+</style>
+</head>
+<body>
+
+<div class="game">
+  <h1>NEC Word Game</h1>
+  <p>Acak Kata: Tebak Bahasa Inggrisnya!</p>
+  <div id="word">LOADING...</div>
+  <input type="text" id="answer" placeholder="Ketik jawabanmu...">
+  <br>
+  <button onclick="checkAnswer()">JAWAB</button>
+  <button onclick="newWord()">SKIP</button>
+  <div id="score">Skor: 0</div>
+  <p style="font-size:0.8rem;margin-top:20px">Made by Manz 💙</p>
+</div>
+
+<script>
+  const words = [
+    {word: "APPLE", hint: "Apel"},
+    {word: "BOOK", hint: "Buku"},
+    {word: "SCHOOL", hint: "Sekolah"},
+    {word: "FRIEND", hint: "Teman"},
+    {word: "SPEAK", hint: "Berbicara"},
+    {word: "LEARN", hint: "Belajar"},
+    {word: "CLUB", hint: "Klub"},
+    {word: "ENGLISH", hint: "Bahasa Inggris"}
+  ];
+  
+  let currentWord;
+  let score = 0;
+
+  function newWord() {
+    currentWord = words[Math.floor(Math.random() * words.length)];
+    let shuffled = currentWord.word.split('').sort(() => 0.5 - Math.random()).join('');
+    document.getElementById("word").innerText = shuffled;
+    document.getElementById("word").title = "Artinya: " + currentWord.hint;
+    document.getElementById("answer").value = "";
+  }
+
+  function checkAnswer() {
+    let userAnswer = document.getElementById("answer").value.toUpperCase();
+    if(userAnswer === currentWord.word) {
+      score += 10;
+      alert("BENAR! +10 poin 🎉");
+    } else {
+      alert("SALAH! Jawabannya: " + currentWord.word);
+    }
+    document.getElementById("score").innerText = "Skor: " + score;
+    newWord();
+  }
+
+  newWord();
+</script>
+
+</body>
+</html>
